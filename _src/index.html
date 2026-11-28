@@ -1,0 +1,67 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8">
+  <title>怪獣無双～The Man in Red～</title>
+ <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://w3.org' viewBox='0 0 100 100'><circle cx='50' cy='50' r='48' fill='%23ff2244'/><ellipse cx='34' cy='46' rx='12' ry='7' transform='rotate(15 34 46)' fill='%23ffee00'/><ellipse cx='66' cy='46' rx='12' ry='7' transform='rotate(-15 66 46)' fill='%23ffee00'/></svg>">
+  <link rel="stylesheet" href="./css/content.css">
+</head>
+<body>
+  <div id="damage-flash"></div>
+
+  <div id="start-screen" class="overlay-screen">
+    <h2>怪獣無双<span class="sub-title">～The Man in Red～</span></h2>
+    <p>迫りくる怪獣を拳と蹴りと必殺技で粉砕せよ！</p>
+    <button id="start-btn" class="action-btn">GAME START</button>
+  </div>
+
+  <div id="gameover-screen" class="overlay-screen">
+    <h2>GAME OVER</h2>
+    <div class="result-box">
+      <div class="result-label">TOTAL KO（撃破数）</div>
+      <div class="result-score"><span id="final-ko-count">0</span> 体</div>
+    </div>
+    <button id="retry-btn" class="action-btn">RETRY</button>
+  </div>
+
+  <div id="clear-screen" class="overlay-screen">
+    <div style="text-align: center;">
+      <h2>STAGE CLEAR!!</h2>
+      <div class="clear-sub">全 <span id="clear-target-ko">50</span> 体 撃破達成！</div>
+    </div>
+    <button id="clear-retry-btn" class="action-btn">PLAY AGAIN</button>
+  </div>
+
+  <div id="ui">
+    <h1>怪獣無双～The Man in Red～</h1>
+    <div class="stat">撃破数 (KO): <span id="ko-count">0</span> / <span id="target-ko-count">50</span></div>
+    <div class="stat">HP: <span id="hp-count">100</span> / 100</div>
+    <div class="bar-wrap"><div id="hp-bar"></div></div>
+    <div class="stat" style="font-size: 16px;">必殺技ゲージ (SP): <span id="sp-text">0</span>%</div>
+    <div class="bar-wrap"><div id="sp-bar"></div></div>
+    <div id="sp-ready">★ 必殺技 READY! (Spaceキー) ★</div>
+    <div id="knife-status">🗡️ KNIFE POWER UP! 残り <span id="knife-uses">3</span> 回</div>
+  </div>
+  <div id="combo">0 HIT!</div>
+  <div id="controls">
+    <div class="controls-header">
+      <b>【操作方法】</b>
+      <button id="toggle-controls-btn" type="button">▲ 閉じる</button>
+    </div>
+    <div id="controls-body">
+      A D / ← → / マウス移動：向きの変更<br>
+      W S / ↑ ↓：前進・後退<br>
+      <b>左クリック / Q / Pキー：3段パンチコンボ（ナイフ装備時は超威力！）</b><br>
+      <b>右クリック / E / Kキー：ハイキック（強吹き飛ばし）</b><br>
+      <b>Spaceキー：必殺技（赤い長槍一回転・まとめて粉砕）</b>
+    </div>
+  </div>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+  <script src="./libs/sound.js"></script>
+  <script src="./libs/stage.js"></script>
+  <script src="./libs/item.js"></script>
+  <script src="./libs/player.js"></script>
+  <script src="./libs/enemy.js"></script>
+  <script src="./libs/main.js"></script>
+</body>
+</html>
